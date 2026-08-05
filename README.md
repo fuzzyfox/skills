@@ -115,6 +115,18 @@ Use this skill when you want responses stripped to the bone and an alarm raised 
   npx skills add fuzzyfox/skills --skill desert-mode
   ```
 
+### Session Awareness
+
+Use this skill when a large or long-running body of work needs to fit inside the subscription's usage windows.
+
+- **[session-usage](./skills/session-usage/SKILL.md)** - Read remaining subscription headroom — percent consumed and time-to-reset for the 5-hour and weekly windows — so a fan-out or long autonomous run can be sized against it, and measure burn rate across a chunk rather than guessing it up front.
+
+  Source: the `/api/oauth/usage` mechanism was found by reading [ccstatusline](https://github.com/sirmalloc/ccstatusline); no code copied.
+
+  ```bash
+  npx skills add fuzzyfox/skills --skill session-usage
+  ```
+
 ## Install All Skills
 
 Install everything from this repository:
