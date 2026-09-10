@@ -73,6 +73,14 @@ Use this skill when implementation is ready to publish and you want a GitHub PR 
   npx skills add fuzzyfox/skills --skill open-pr
   ```
 
+Use this skill when a PR is open and you want the review loop run for you — automated reviewer feedback triaged, actioned or answered, and pushed — until the PR is approved.
+
+- **[babysit](./skills/babysit/SKILL.md)** - Babysit an open PR to approval: watch CI and the automated reviewers, decide per comment whether to action it via `tdd` or push back in a reply, push, and keep looping until the bots have nothing left to say. Ends at approved and hands back — merging stays the operator's call.
+
+  ```bash
+  npx skills add fuzzyfox/skills --skill babysit
+  ```
+
 ### Code Review
 
 Use this skill when you want a branch or PR reviewed along separate standards, spec, and architecture axes rather than one blurred pass.
