@@ -111,6 +111,16 @@ Use this skill when producing markdown reports, changelogs, or dashboards that n
   npx skills add fuzzyfox/skills --skill changelog
   ```
 
+### Outward Communication
+
+Use this skill whenever an agent posts into a thread a human will read — so the message says an agent wrote it, and says it plainly.
+
+- **[agent-voice](./skills/agent-voice/SKILL.md)** - Mark agent-written messages as agent-written and keep them plain: a leading disclosure callout naming both the model writing and the operator it posts on behalf of, and prose that opens on the decision instead of the pleasantries. Scoped to conversation — review comments, replies, Slack — and stays out of commits and tickets, which have their own conventions.
+
+  ```bash
+  npx skills add fuzzyfox/skills --skill agent-voice
+  ```
+
 ### Communication Modes
 
 Use this skill when you want responses stripped to the bone and an alarm raised on bloated prompts.
