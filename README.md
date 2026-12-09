@@ -19,14 +19,6 @@ This repository is designed to work with the `skills` CLI so the catalog can be 
 
 Use these skills when you want to package the current session for another agent or continue the work in a fresh session.
 
-- **[handoff](./skills/handoff/SKILL.md)** - Compact the current conversation into a handoff document for another agent to pick up.
-
-  Source: Matt Pocock, the only change is to make it model invokable.
-
-  ```bash
-  npx skills add fuzzyfox/skills --skill handoff
-  ```
-
 - **[spawn](./skills/spawn/SKILL.md)** - Create a handoff and open a new agent session in a fresh `tmux` window to continue the work. Unidirectional and fire-and-forget.
 
   ```bash
