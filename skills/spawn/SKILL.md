@@ -1,6 +1,6 @@
 ---
 name: spawn
-description: Spawn a fresh agent session from the current one — hand the conversation off into a new tmux window that continues the work one-way, with no channel back. Use `dispatch` instead when the child must report back.
+description: Spawn a fresh agent session from the current one — hand the conversation off into a new tmux window that continues the work one-way, with no channel back.
 disable-model-invocation: true
 argument-hint: What will the next session be used for?
 license: MIT

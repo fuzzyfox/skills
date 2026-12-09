@@ -27,7 +27,7 @@ Use these skills when you want to package the current session for another agent 
   npx skills add fuzzyfox/skills --skill handoff
   ```
 
-- **[spawn](./skills/spawn/SKILL.md)** - Create a handoff and open a new agent session in a fresh `tmux` window to continue the work. Unidirectional and fire-and-forget; reach for `dispatch` when you want the child to be able to report back.
+- **[spawn](./skills/spawn/SKILL.md)** - Create a handoff and open a new agent session in a fresh `tmux` window to continue the work. Unidirectional and fire-and-forget.
 
   ```bash
   npx skills add fuzzyfox/skills --skill spawn
@@ -35,7 +35,7 @@ Use these skills when you want to package the current session for another agent 
 
 ### Inter-Agent Mailbox
 
-Use these skills when one agent session needs to hand work to another and receive replies, across any harness (Claude Code, Codex, OpenCode). `mailbox` is the ability (the filesystem fabric); `handback` and `dispatch` are thin procedures that wield it.
+Use these skills when one agent session needs to hand work to another and receive replies, across any harness (Claude Code, Codex, OpenCode). `mailbox` is the ability (the filesystem fabric); `handback` is a thin procedure that wields it.
 
 - **[mailbox](./skills/mailbox/SKILL.md)** - Pure-filesystem inter-agent mailbox: per-session inboxes, atomic delivery of `handoff` documents, a name registry, and a turn-open wait flow. Ships `scripts/mailbox.sh` (the engine) with zero-dependency tests.
 
@@ -47,12 +47,6 @@ Use these skills when one agent session needs to hand work to another and receiv
 
   ```bash
   npx skills add fuzzyfox/skills --skill handback
-  ```
-
-- **[dispatch](./skills/dispatch/SKILL.md)** - Dispatch work to another agent through the mailbox: to a named peer ("dispatch to `<name>`"), or, when no name is given and the context calls for it, a new agent wired to reply to you. The mailbox front door for both bridging existing sessions and spinning up a returning child.
-  
-  ```bash
-  npx skills add fuzzyfox/skills --skill dispatch
   ```
 
 ### Delivery
