@@ -91,18 +91,6 @@ Use this skill whenever an agent posts into a thread a human will read — so th
   npx skills add fuzzyfox/skills --skill agent-voice
   ```
 
-### Communication Modes
-
-Use this skill when you want responses stripped to the bone and an alarm raised on bloated prompts.
-
-- **[desert-mode](./skills/desert-mode/SKILL.md)** - Ruthless token-minimization mode with a "token police" prompt-length check and an oasis exception for safety-critical replies.
-
-  Source: adapted from Rob Conery, ["The Token Police"](https://bigmachine.io/articles/ai/the-token-police); escape route inspired by Matt Pocock's `caveman`.
-
-  ```bash
-  npx skills add fuzzyfox/skills --skill desert-mode
-  ```
-
 ### Session Awareness
 
 Use this skill when a large or long-running body of work needs to fit inside the subscription's usage windows.
