@@ -6,25 +6,36 @@ argument-hint: What will the next session be used for?
 license: MIT
 metadata:
   author: William Duyck
-  version: "0.2"
+  version: "0.3"
 ---
+## 1. Write the brief
 
-Run `/handoff` (passing any user arguments through) to produce the handoff document.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
 
-Open it in a new tmux window using a 2–3 word kebab-case slug derived from the session's focus as the window name (e.g. `auth-refactor`, `csv-parser`), and the same agent CLI that invoked this skill.
+Start the document with the date and time you wrote it, and tell the next agent that every claim was true then but may have moved on: check any state (branches, PRs, issues) before acting on it.
 
-For `claude` and `codex`, pass the handoff path directly:
+Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
+Do not duplicate content already captured in other artifacts (specs, plans, ADRs, issues, commits, diffs). Reference them by path or URL instead.
+
+Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
+
+If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
+
+## 2. Open the window
+
+Launch the same agent CLI that invoked this skill in a new tmux window with a 2-3 word name and a short prompt pointing at the brief:
+
+```bash
+PROMPT="Read the handoff brief at $BRIEF_PATH and continue from it."
+
+# claude or codex: positional prompt
+tmux new-window -n "$NAME" claude "$PROMPT"
+
+# opencode: --prompt
+tmux new-window -n "$NAME" opencode --prompt "$PROMPT"
 ```
-tmux new-window -n "$TITLE" "$AGENT $HANDOFF_PATH"
-```
 
-For `opencode`, instead, start it with an initial prompt that tells it to read the handoff document:
+Confirm the window opened (`tmux list-windows`) and report its name and the brief's path to the operator, so a failed launch can be retried from the same brief.
 
-```
-tmux new-window -n "$TITLE" "$AGENT --prompt \"Read the handoff document at $HANDOFF_PATH and continue from it.\""
-```
-
-Confirm the window opened and report its name to the operator.
-
-If tmux is unavailable, print the path and prompt the user to run it manually.
+If tmux is unavailable, print the brief's path and the agent command so the operator can start the session manually.
